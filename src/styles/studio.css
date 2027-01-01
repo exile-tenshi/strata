@@ -930,9 +930,50 @@ body,
   color: #ffbe6b;
 }
 
-.layer-mask-quick {
+.layer-mask-quick,
+.layer-row-actions {
   display: flex;
-  gap: 2px;
+  align-items: center;
+  gap: 3px;
+}
+
+.layer-delete-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-dim);
+  border-radius: 3px;
+  padding: 3px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  opacity: 0.65;
+}
+
+.layer-row:hover .layer-delete-btn,
+.layer-row.selected .layer-delete-btn {
+  opacity: 1;
+}
+
+.layer-delete-btn:hover {
+  color: #ff7a84;
+  background: rgba(224, 82, 92, 0.18);
+  border-color: rgba(224, 82, 92, 0.45);
+}
+
+.layer-empty-state {
+  padding: 20px 10px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.layer-empty-btns {
+  display: flex;
+  gap: 6px;
 }
 
 .tiny-btn {

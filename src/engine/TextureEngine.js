@@ -379,7 +379,6 @@ export class TextureEngine {
   }
 
   deleteLayer(id) {
-    if (this.layers.length <= 1) return false;
     const idx = this.layers.findIndex((l) => l.id === id);
     if (idx === -1) return false;
     this.pushUndo();

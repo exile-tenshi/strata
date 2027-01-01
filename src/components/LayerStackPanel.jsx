@@ -120,8 +120,8 @@ export default function LayerStackPanel({
           <button
             className="icon-btn danger"
             onClick={() => activeLayer && onDeleteLayer(activeLayer.id)}
-            title="Delete Layer"
-            disabled={!activeLayer || layers.length <= 1}
+            title="Delete Selected Layer (Del)"
+            disabled={!activeLayer}
           >
             <Trash2 size={14} />
           </button>
@@ -160,6 +160,19 @@ export default function LayerStackPanel({
 
       {/* Layer Stack List */}
       <div className="layer-list">
+        {displayLayers.length === 0 && (
+          <div className="layer-empty-state">
+            <span>No layers in stack</span>
+            <div className="layer-empty-btns">
+              <button className="tiny-btn" onClick={onAddPaintLayer}>
+                <Paintbrush size={11} /> + Paint
+              </button>
+              <button className="tiny-btn" onClick={onAddFillLayer}>
+                <PaintBucket size={11} /> + Fill
+              </button>
+            </div>
+          </div>
+        )}
         {displayLayers.map((layer) => {
           const isSelected = layer.id === activeLayerId;
           const isEditingMask = isSelected && editTarget === 'mask';
@@ -257,24 +270,33 @@ export default function LayerStackPanel({
                 </div>
               </div>
 
-              {layer.hasMask && isSelected && (
-                <div className="layer-mask-quick" onClick={(e) => e.stopPropagation()}>
-                  <button
-                    className="tiny-btn"
-                    onClick={() => onInvertMask(layer.id)}
-                    title="Invert Mask"
-                  >
-                    Inv
-                  </button>
-                  <button
-                    className="tiny-btn danger"
-                    onClick={() => onRemoveMask(layer.id)}
-                    title="Remove Mask"
-                  >
-                    <X size={11} />
-                  </button>
-                </div>
-              )}
+              <div className="layer-row-actions" onClick={(e) => e.stopPropagation()}>
+                {layer.hasMask && isSelected && (
+                  <>
+                    <button
+                      className="tiny-btn"
+                      onClick={() => onInvertMask(layer.id)}
+                      title="Invert Mask"
+                    >
+                      Inv
+                    </button>
+                    <button
+                      className="tiny-btn danger"
+                      onClick={() => onRemoveMask(layer.id)}
+                      title="Remove Mask"
+                    >
+                      <X size={11} />
+                    </button>
+                  </>
+                )}
+                <button
+                  className="layer-delete-btn"
+                  onClick={() => onDeleteLayer(layer.id)}
+                  title={`Delete "${layer.name}"`}
+                >
+                  <Trash2 size={12} />
+                </button>
+              </div>
             </div>
           );
         })}

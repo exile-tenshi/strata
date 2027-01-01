@@ -728,13 +728,20 @@ export default function App() {
     setEditTarget('layer');
   };
 
-  const handleDeleteLayer = (id) => {
-    if (engine.deleteLayer(id)) {
-      const meta = syncLayers();
-      setActiveLayerId(meta[meta.length - 1]?.id || null);
-      setEditTarget('layer');
-    }
-  };
+  const handleDeleteLayer = useCallback(
+    (id) => {
+      const target = engine.getLayer(id);
+      if (engine.deleteLayer(id)) {
+        const meta = syncLayers();
+        setActiveLayerId((prev) =>
+          prev === id ? meta[meta.length - 1]?.id || null : prev
+        );
+        setEditTarget('layer');
+        showToast(`Deleted "${target?.name || 'layer'}" (Ctrl+Z to undo).`);
+      }
+    },
+    [engine, syncLayers, showToast]
+  );
 
   const handleDuplicateLayer = (id) => {
     const newId = engine.duplicateLayer(id);
@@ -894,6 +901,9 @@ export default function App() {
         setBrush((b) => ({ ...b, size: Math.min(180, Math.round(b.size * 1.18 + 1)) }));
       } else if (key === 'x' && editTarget === 'mask') {
         setBrush((b) => ({ ...b, maskValue: (b.maskValue ?? 1) > 0.5 ? 0 : 1 }));
+      } else if (e.key === 'Delete' && activeLayerId) {
+        e.preventDefault();
+        handleDeleteLayer(activeLayerId);
       } else if (e.key === 'F1') {
         e.preventDefault();
         setLayoutMode('split');
@@ -908,7 +918,7 @@ export default function App() {
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [handleUndo, handleRedo, handleSaveProject, editTarget]);
+  }, [handleUndo, handleRedo, handleSaveProject, handleDeleteLayer, activeLayerId, editTarget]);
 
   const activeLayer = layers.find((l) => l.id === activeLayerId) || null;
 

@@ -29,6 +29,7 @@
     "asar": true,
     "win": {
       "icon": "build/icon.ico",
+      "publisherName": "Strata",
       "target": [
         {
           "target": "nsis",
@@ -45,6 +46,15 @@
       ],
       "signAndEditExecutable": false
     },
+    "fileAssociations": [
+      {
+        "ext": "strata",
+        "name": "Strata 3D PBR Project",
+        "description": "Strata 3D PBR Texture Painting Project",
+        "icon": "build/icon.ico",
+        "role": "Editor"
+      }
+    ],
     "nsis": {
       "oneClick": false,
       "perMachine": false,
@@ -52,9 +62,15 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "Strata",
+      "runAfterFinish": true,
       "installerIcon": "build/icon.ico",
       "uninstallerIcon": "build/icon.ico",
       "installerHeaderIcon": "build/icon.ico",
+      "installerHeader": "build/installerHeader.bmp",
+      "installerSidebar": "build/installerSidebar.bmp",
+      "uninstallerSidebar": "build/uninstallerSidebar.bmp",
+      "include": "build/installer.nsh",
+      "license": "LICENSE",
       "artifactName": "Strata-Setup-${version}.exe",
       "deleteAppDataOnUninstall": false
     },
